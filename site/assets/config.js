@@ -5,7 +5,7 @@ window.PW_CONFIG = {
   // RestedXP affiliate link (from the RestedXP affiliate dashboard)
   restedxpAffiliateUrl: "",
   // Ko-fi or Patreon page (voluntary support, never unlocks features)
-  supportUrl: "",
+  supportUrl: "https://ko-fi.com/foreverworkshop",
   // Discord invite
   discordUrl: "",
   // Supabase backend for shared logs and live stats (see backend/001_perilwatch.sql).
