@@ -2,8 +2,8 @@
 local ADDON, PW = ...
 PerilWatch = PW
 
-PW.VERSION = "0.1.0"
-PW.WEBSITE = "perilwatch.gg" -- shown in /pw help; change when the domain is final
+PW.VERSION = "0.1.1"
+PW.WEBSITE = "perilwatch-7g4.pages.dev" -- shown in /pw help and the export dialog
 PW.MAX_LOG = 500
 
 local DEFAULTS = {
