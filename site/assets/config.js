@@ -7,7 +7,7 @@ window.PW_CONFIG = {
   // Ko-fi or Patreon page (voluntary support, never unlocks features)
   supportUrl: "https://ko-fi.com/foreverworkshop",
   // Discord invite
-  discordUrl: "",
+  discordUrl: "https://discord.gg/GB6FY7TFdR",
   // Supabase backend for shared logs and live stats (see backend/001_perilwatch.sql).
   // The publishable/anon key is meant to be public. Empty = sharing disabled,
   // stats fall back to data/deaths.json.
