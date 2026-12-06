@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#4a161b"/>
+      <stop offset="0.55" stop-color="#24101a"/>
+      <stop offset="1" stop-color="#0f0b10"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ff6a4d"/>
+      <stop offset="0.6" stop-color="#d32a2a"/>
+      <stop offset="1" stop-color="#7a1016"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc56b"/>
+      <stop offset="1" stop-color="#d9822a"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <rect x="10" y="10" width="380" height="380" rx="68" fill="none" stroke="#5a2a2e" stroke-width="4"/>
+
+  <!-- watchful eye -->
+  <g filter="url(#glow)">
+    <path d="M48 200 Q200 62 352 200 Q200 338 48 200 Z" fill="#160d12" stroke="url(#rim)" stroke-width="16" stroke-linejoin="round"/>
+  </g>
+  <circle cx="200" cy="200" r="84" fill="url(#iris)"/>
+  <circle cx="200" cy="200" r="84" fill="none" stroke="#3a0c10" stroke-width="6"/>
+
+  <!-- warning pupil -->
+  <path d="M200 152 L246 232 Q250 240 241 240 L159 240 Q150 240 154 232 Z" fill="#fff1d6" stroke="#fff1d6" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="192" y="178" width="16" height="36" rx="8" fill="#5a0d12"/>
+  <circle cx="200" cy="225" r="8" fill="#5a0d12"/>
+
+  <!-- highlight -->
+  <ellipse cx="164" cy="162" rx="14" ry="9" fill="#ffffff" opacity="0.35" transform="rotate(-30 164 162)"/>
+</svg>

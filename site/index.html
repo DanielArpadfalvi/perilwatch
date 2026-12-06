@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PerilWatch – Danger alerts & death stats for WoW: Forever Hardcore</title>
+  <meta name="description" content="Free addon that warns you about elites, high-level mobs and bad pulls in WoW: Forever, plus community stats on where Forever players die most.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Peril<span>Watch</span></a>
+      <nav class="nav">
+        <a href="addon.html">Addon</a>
+        <a href="deadliest.html">Deadliest</a>
+        <a href="hardcore-survival.html">Survival guide</a>
+        <a href="upload.html">Upload log</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Free addon · WoW: Forever · Hardcore-ready</div>
+      <h1>Know what kills you <em>before</em> it does.</h1>
+      <p class="lead">PerilWatch warns you about elites, out-levelled mobs and runaway pulls, and logs every death and close call. Share your log to build the community map of where Forever really kills people.</p>
+      <div class="actions">
+        <a class="btn btn-primary" data-link="curseforgeUrl" data-fallback="addon.html">Get the addon (free)</a>
+        <a class="btn" href="deadliest.html">See the deadliest list</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid">
+        <div class="card">
+          <h3>⚠️ Danger alerts</h3>
+          <p>Big on-screen warning when you target or spot an elite while solo, a mob 3+ levels above you, or a skull-level boss.</p>
+        </div>
+        <div class="card">
+          <h3>🧲 Bad pull warning</h3>
+          <p>"3 MOBS ON YOU!" the moment a pull gets out of hand, while there is still time to run.</p>
+        </div>
+        <div class="card">
+          <h3>📜 Death & close-call log</h3>
+          <p>Where you died, at what level, and what hit you last. Export it with <code>/pw export</code> and get your personal report.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Deadliest in Forever right now</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Top killers</h3>
+          <div id="top-killers"></div>
+        </div>
+        <div class="card">
+          <h3>Deadliest zones</h3>
+          <div id="top-zones"></div>
+        </div>
+      </div>
+      <p><a href="deadliest.html">Full stats →</a></p>
+    </section>
+
+    <section class="callout" data-requires="restedxpAffiliateUrl">
+      <h2>Levelling on Hardcore? Don't improvise the route.</h2>
+      <p>The fastest way to die is wandering into a zone two levels too early. A step-by-step levelling guide keeps you in the right place at the right level. We use and recommend RestedXP's Forever guides.</p>
+      <a class="btn btn-primary" data-link="restedxpAffiliateUrl" rel="sponsored noopener" target="_blank">See RestedXP Forever guides</a>
+      <p class="disclosure">Affiliate link: we earn a commission if you buy, at no extra cost to you. It keeps PerilWatch free.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PerilWatch is a fan project, not affiliated with or endorsed by Blizzard Entertainment.</span>
+      <span>
+        <a href="about.html">About & privacy</a> ·
+        <a data-link="discordUrl">Discord</a> ·
+        <a data-link="supportUrl">Support us</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    pwLoadStats()
+      .then((d) => {
+        const empty = "Collecting data. Upload your log to be among the first!";
+        pwRenderRanked(document.getElementById("top-killers"), d.byKiller, empty, 5);
+        pwRenderRanked(document.getElementById("top-zones"), d.byZone, empty, 5);
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

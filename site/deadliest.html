@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadliest in WoW: Forever – mobs, zones and levels that kill the most players</title>
+  <meta name="description" content="Community statistics from PerilWatch logs: the mobs, zones and level ranges where WoW: Forever players die most.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Peril<span>Watch</span></a>
+      <nav class="nav">
+        <a href="addon.html">Addon</a>
+        <a href="deadliest.html">Deadliest</a>
+        <a href="hardcore-survival.html">Survival guide</a>
+        <a href="upload.html">Upload log</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>Deadliest in Forever</h1>
+      <p class="muted" id="meta">Loading…</p>
+      <div class="tiles">
+        <div class="tile"><div class="num" id="t-deaths">0</div><div class="lbl">deaths logged</div></div>
+        <div class="tile"><div class="num" id="t-calls">0</div><div class="lbl">close calls</div></div>
+        <div class="tile"><div class="num" id="t-subs">0</div><div class="lbl">players shared</div></div>
+      </div>
+    </section>
+    <section>
+      <div class="grid">
+        <div class="card"><h3>Top killers</h3><div id="killers"></div></div>
+        <div class="card"><h3>Deadliest zones</h3><div id="zones"></div></div>
+        <div class="card"><h3>Deaths by level range</h3><div id="bands"></div></div>
+        <div class="card"><h3>Most close calls</h3><div id="calls"></div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Add your deaths</h2>
+      <p>Every shared log makes this list more accurate. Install the <a href="addon.html">PerilWatch addon</a>, play, then <a href="upload.html">upload your log</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PerilWatch is a fan project, not affiliated with or endorsed by Blizzard Entertainment.</span>
+      <span>
+        <a href="about.html">About & privacy</a> ·
+        <a data-link="discordUrl">Discord</a> ·
+        <a data-link="supportUrl">Support us</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    const empty = "No shared data yet. Be the first to upload your log!";
+    pwLoadStats()
+      .then((d) => {
+        document.getElementById("t-deaths").textContent = d.deaths || 0;
+        document.getElementById("t-calls").textContent = d.closeCalls || 0;
+        document.getElementById("t-subs").textContent = d.submissions || 0;
+        document.getElementById("meta").textContent = d.updated
+          ? `Updated ${new Date(d.updated).toLocaleDateString()} · based on shared PerilWatch logs`
+          : "Data collection has just started.";
+        pwRenderRanked(document.getElementById("killers"), d.byKiller, empty, 15);
+        pwRenderRanked(document.getElementById("zones"), d.byZone, empty, 15);
+        pwRenderRanked(document.getElementById("bands"), d.byBand, empty, 6);
+        pwRenderRanked(document.getElementById("calls"), d.closeCallZones, empty, 10);
+      })
+      .catch(() => { document.getElementById("meta").textContent = "Could not load the stats."; });
+  </script>
+</body>
+</html>

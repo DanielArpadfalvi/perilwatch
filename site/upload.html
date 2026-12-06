@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload your PerilWatch log – personal death report | WoW: Forever</title>
+  <meta name="description" content="Paste your PerilWatch export to get a personal report of your deaths and close calls in WoW: Forever.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Peril<span>Watch</span></a>
+      <nav class="nav">
+        <a href="addon.html">Addon</a>
+        <a href="deadliest.html">Deadliest</a>
+        <a href="hardcore-survival.html">Survival guide</a>
+        <a href="upload.html">Upload log</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>Your death report</h1>
+      <p class="muted">In game, type <code>/pw export</code>, press <kbd>Ctrl</kbd>+<kbd>C</kbd>, then paste it below. Your report is built entirely in your browser: nothing is sent unless you choose to share it.</p>
+      <textarea id="input" placeholder="Paste your PerilWatch export here…" spellcheck="false"></textarea>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-primary" id="analyze">Show my report</button>
+      </div>
+      <div id="error" class="msg error" role="alert"></div>
+    </section>
+
+    <section id="report" class="is-hidden">
+      <div class="tiles">
+        <div class="tile"><div class="num" id="t-deaths">0</div><div class="lbl">deaths</div></div>
+        <div class="tile"><div class="num" id="t-calls">0</div><div class="lbl">close calls</div></div>
+        <div class="tile"><div class="num" id="t-killer">–</div><div class="lbl">your nemesis</div></div>
+      </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="card"><h3>What killed you</h3><div id="r-killers"></div></div>
+        <div class="card"><h3>Where you died</h3><div id="r-zones"></div></div>
+        <div class="card"><h3>Deaths by level</h3><div id="r-bands"></div></div>
+        <div class="card"><h3>Close calls by zone</h3><div id="r-calls"></div></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>Share with the community</h3>
+        <p>Add your log to the <a href="deadliest.html">Deadliest in Forever</a> stats. Only the game data from the export is sent (zone, position, level, class, race, killer). It contains no names.</p>
+        <label class="check"><input type="checkbox" id="consent"> <span>I agree to share this anonymous game data for the public statistics.</span></label>
+        <button class="btn" id="share" disabled>Share my log</button>
+        <div id="share-msg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PerilWatch is a fan project, not affiliated with or endorsed by Blizzard Entertainment.</span>
+      <span>
+        <a href="about.html">About & privacy</a> ·
+        <a data-link="discordUrl">Discord</a> ·
+        <a data-link="supportUrl">Support us</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/decode.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let entries = [];
+
+    $("analyze").addEventListener("click", () => {
+      $("error").textContent = "";
+      $("report").classList.add("is-hidden");
+      const raw = $("input").value;
+      if (!raw.trim()) { $("error").textContent = "Paste your export first."; return; }
+      try {
+        entries = PerilWatchDecode.decode(raw);
+      } catch (e) {
+        $("error").textContent = e.message;
+        return;
+      }
+      if (entries.length === 0) { $("error").textContent = "The export contains no entries."; return; }
+      const s = PerilWatchDecode.summarize(entries);
+      $("t-deaths").textContent = s.deaths;
+      $("t-calls").textContent = s.closeCalls;
+      $("t-killer").textContent = s.byKiller.length ? s.byKiller[0][0] : "–";
+      pwRenderRanked($("r-killers"), s.byKiller, "No deaths. Impressive!");
+      pwRenderRanked($("r-zones"), s.byZone, "No deaths. Impressive!");
+      pwRenderRanked($("r-bands"), s.byBand, "No deaths yet.");
+      pwRenderRanked($("r-calls"), s.closeCallZones, "No close calls logged.");
+      $("report").classList.remove("is-hidden");
+      $("share-msg").textContent = "";
+    });
+
+    const backendOn = pwBackendEnabled();
+    $("consent").addEventListener("change", (e) => {
+      $("share").disabled = !e.target.checked || !backendOn;
+      if (!backendOn) {
+        $("share-msg").className = "msg";
+        $("share-msg").textContent = "Community sharing opens soon. Keep your export, and you can add it later.";
+      }
+    });
+
+    $("share").addEventListener("click", async () => {
+      $("share").disabled = true;
+      $("share-msg").className = "msg";
+      $("share-msg").textContent = "Sending…";
+      try {
+        const res = await pwSubmit(entries);
+        $("share-msg").className = "msg ok";
+        $("share-msg").textContent = `Thank you! ${res.inserted} new entries added to the community stats.`;
+      } catch (e) {
+        $("share-msg").className = "msg error";
+        $("share-msg").textContent = "Sharing failed. Please try again later.";
+        $("share").disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

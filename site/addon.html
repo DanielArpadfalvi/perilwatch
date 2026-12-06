@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PerilWatch addon – features, install & commands | WoW: Forever</title>
+  <meta name="description" content="Free WoW: Forever addon: danger alerts for elites and high-level mobs, multi-pull and low-health warnings, and an exportable death log.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Peril<span>Watch</span></a>
+      <nav class="nav">
+        <a href="addon.html">Addon</a>
+        <a href="deadliest.html">Deadliest</a>
+        <a href="hardcore-survival.html">Survival guide</a>
+        <a href="upload.html">Upload log</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <section>
+      <div class="eyebrow">Free · open source · no account needed</div>
+      <h1>The PerilWatch addon</h1>
+      <p class="lead muted">A small, lightweight addon for WoW: Forever that shouts at you before you make a fatal mistake.</p>
+      <div class="actions">
+        <a class="btn btn-primary" data-link="curseforgeUrl">Download on CurseForge</a>
+      </div>
+      <p class="muted" id="cf-soon">The CurseForge page is going live soon. Join the Discord to hear first.</p>
+    </section>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Danger alerts:</strong> it warns you when you target, or a nameplate shows, an <strong>elite while you are solo</strong>, a mob <strong>3+ levels above you</strong>, or a <strong>skull-level</strong> mob or boss.</li>
+      <li><strong>Multi-pull warning:</strong> it alerts you as soon as 3 or more mobs are attacking you.</li>
+      <li><strong>Low health alert:</strong> it warns you once you drop to 35% health in combat.</li>
+      <li><strong>Close-call tracking:</strong> if you survive a fight below 15% health, it is logged as a close call.</li>
+      <li><strong>Death log:</strong> it records the zone, position, your level and the last thing that hit you.</li>
+    </ul>
+
+    <h2>Install</h2>
+    <ol>
+      <li>Install it through the CurseForge app, <em>or</em> download the zip.</li>
+      <li>If you downloaded the zip, extract the <code>PerilWatch</code> folder into <code>World of Warcraft\_forever_\Interface\AddOns</code>. The folder name depends on your installation.</li>
+      <li>Restart the game and make sure PerilWatch is ticked on the AddOns screen.</li>
+      <li>Type <code>/pw test</code> in game. You should see a red test warning.</li>
+    </ol>
+
+    <h2>Commands</h2>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>/pw</code></td><td>Help</td></tr>
+      <tr><td><code>/pw toggle</code></td><td>Alerts on/off</td></tr>
+      <tr><td><code>/pw sound</code></td><td>Alert sound on/off</td></tr>
+      <tr><td><code>/pw plates</code></td><td>Nameplate scanning on/off</td></tr>
+      <tr><td><code>/pw level 3</code></td><td>Warn for mobs this many levels above you</td></tr>
+      <tr><td><code>/pw lowhp 35</code></td><td>Low health threshold (%)</td></tr>
+      <tr><td><code>/pw pull 3</code></td><td>Multi-pull threshold</td></tr>
+      <tr><td><code>/pw stats</code></td><td>Your deaths and close calls</td></tr>
+      <tr><td><code>/pw export</code></td><td>Export your log for the <a href="upload.html">upload page</a></td></tr>
+      <tr><td><code>/pw reset confirm</code></td><td>Delete your local log</td></tr>
+    </table>
+
+    <h2>FAQ</h2>
+    <h3>Does it send my data anywhere?</h3>
+    <p>No. WoW addons cannot reach the internet. Your log stays on your computer until you copy it and paste it on the <a href="upload.html">upload page</a> yourself. No character, guild or realm names are recorded.</p>
+    <h3>Is it allowed?</h3>
+    <p>Yes. It only uses the standard addon API, the same information you can see on screen. It is free and open source, and no feature is ever locked behind a payment.</p>
+    <h3>Does it work outside Hardcore?</h3>
+    <p>Yes. The alerts are useful on any Forever realm. Hardcore is where they matter most.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PerilWatch is a fan project, not affiliated with or endorsed by Blizzard Entertainment.</span>
+      <span>
+        <a href="about.html">About & privacy</a> ·
+        <a data-link="discordUrl">Discord</a> ·
+        <a data-link="supportUrl">Support us</a>
+      </span>
+    </div>
+  </footer>
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    if (window.PW_CONFIG.curseforgeUrl) document.getElementById("cf-soon").classList.add("is-hidden");
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: PerilWatch
+## Notes: Danger alerts, close-call tracking and an exportable death log for World of Warcraft: Forever and Hardcore.
+## Author: PerilWatch
+## Version: 0.1.0
+## SavedVariables: PerilWatchDB
+## X-Category: Combat
+## X-License: MIT
+
+Core.lua
+Alerts.lua
+Log.lua
+Export.lua
