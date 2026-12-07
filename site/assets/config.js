@@ -3,7 +3,7 @@ window.PW_CONFIG = {
   // CurseForge project page of the addon (once published)
   curseforgeUrl: "https://www.curseforge.com/wow/addons/perilwatch",
   // RestedXP affiliate link (from the RestedXP affiliate dashboard)
-  restedxpAffiliateUrl: "",
+  restedxpAffiliateUrl: "https://shop.restedxp.com/ref/wanteder/",
   // Ko-fi or Patreon page (voluntary support, never unlocks features)
   supportUrl: "https://ko-fi.com/foreverworkshop",
   // Discord invite
