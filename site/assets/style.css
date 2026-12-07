@@ -137,3 +137,9 @@ th { color: var(--muted); font-weight: 600; }
   .ranked li { grid-template-columns: 1fr auto; }
   .ranked-bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+.rxp-row { display: flex; gap: 24px; align-items: center; }
+.rxp-text { flex: 1; min-width: 0; }
+.rxp-banner a { display: block; line-height: 0; }
+.rxp-banner img { width: 220px; height: auto; border-radius: 10px; }
+@media (max-width: 640px) { .rxp-row { flex-direction: column; } .rxp-banner img { width: 260px; } }

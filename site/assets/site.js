@@ -15,6 +15,34 @@
   document.querySelectorAll("[data-requires]").forEach((el) => {
     if (!cfg[el.dataset.requires]) el.classList.add("is-hidden");
   });
+  // RestedXP banner: a random official creative, linked with the creative ID so RestedXP can attribute it.
+  const banners = cfg.restedxpBanners || [];
+  document.querySelectorAll("[data-rxp-banner]").forEach((el) => {
+    if (!cfg.restedxpAffiliateUrl || !banners.length) return;
+    const b = banners[Math.floor(Math.random() * banners.length)];
+    const a = document.createElement("a");
+    a.href = `${cfg.restedxpAffiliateUrl}?creative=${b.id}`;
+    a.rel = "sponsored noopener"; a.target = "_blank"; a.dataset.track = "restedxp-banner-" + b.id;
+    const img = document.createElement("img");
+    img.src = b.img; img.alt = "RestedXP levelling guides"; img.width = 320; img.height = 365; img.loading = "lazy";
+    a.appendChild(img); el.appendChild(a);
+  });
+  // Count outbound clicks (no personal data: site, page and which link only).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !cfg.supabaseUrl) return;
+    let target = a.dataset.track;
+    if (!target && a.href.includes("restedxp.com/ref/")) target = "restedxp-button";
+    if (!target && a.href.includes("curseforge.com/wow/addons/")) target = "curseforge:perilwatch";
+    if (!target) return;
+    try {
+      fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/track_click`, {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: cfg.supabaseKey, Authorization: `Bearer ${cfg.supabaseKey}` },
+        body: JSON.stringify({ p_site: "perilwatch", p_page: location.pathname.slice(0, 120), p_target: target.slice(0, 40) }),
+      }).catch(() => {});
+    } catch (_) {}
+  }, true);
   const here = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav a").forEach((a) => {
     if (a.getAttribute("href").split("/").pop() === here) a.setAttribute("aria-current", "page");
